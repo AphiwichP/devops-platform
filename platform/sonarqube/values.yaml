@@ -1,0 +1,24 @@
+community:
+  enabled: true
+postgresql:
+  enabled: false
+jdbcOverwrite:
+  enabled: true
+  jdbcUrl: jdbc:postgresql://postgres:5432/sonarqube
+  jdbcUsername: sonarqube
+  jdbcSecretName: sonarqube-db
+  jdbcSecretPasswordKey: password
+monitoringPasscodeSecretName: sonarqube-monitoring
+monitoringPasscodeSecretKey: passcode
+initSysctl:
+  enabled: false
+persistence:
+  enabled: true
+  size: 4Gi
+resources:
+  requests: {cpu: 200m, memory: 2Gi}
+  limits: {memory: 3Gi}
+sonarProperties:
+  sonar.web.javaOpts: "-Xms256m -Xmx512m"
+  sonar.ce.javaOpts: "-Xms256m -Xmx512m"
+  sonar.search.javaOpts: "-Xms512m -Xmx512m"
