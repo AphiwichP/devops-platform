@@ -1,0 +1,9 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: dev
+networking:
+  podSubnet: "10.20.0.0/16"     # ไม่ให้ subnet ซ้ำกัน (เผื่อ ClusterMesh ทีหลัง)
+  serviceSubnet: "10.21.0.0/16"
+nodes:
+- role: control-plane
+  image: kindest/node:v1.34.0
