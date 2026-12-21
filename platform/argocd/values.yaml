@@ -1,0 +1,11 @@
+global:
+  domain: argocd.devops.local
+configs:
+  params:
+    server.insecure: true        # TLS จบที่ Gateway แล้ว
+  cm:
+    timeout.reconciliation: 60s
+dex:
+  enabled: false
+notifications:
+  enabled: false
