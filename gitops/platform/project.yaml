@@ -1,0 +1,10 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata: {name: demo, namespace: argocd}
+spec:
+  sourceRepos: [https://github.com/AphiwichP/devops-platform.git]
+  destinations:
+    - {name: dev, namespace: demo}
+    - {name: prod, namespace: demo}
+  clusterResourceWhitelist:
+    - {group: "", kind: Namespace}
