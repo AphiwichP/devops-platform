@@ -1,5 +1,5 @@
 resources: [../../base]
 images:
   - name: ghcr.io/aphiwichp/demo-api
-    newName: nginxinc/nginx-unprivileged
-    newTag: 1.27-alpine
+    newName: ghcr.io/aphiwichp/demo-api
+    newTag: 6082d60bff8d51e589fe9322a5e02c30b72d2743
