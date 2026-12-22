@@ -1,0 +1,23 @@
+name: lint
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: shellcheck
+        run: shellcheck -S warning scripts/*.sh
+      - name: yamllint
+        run: |
+          pip install yamllint
+          yamllint -d '{extends: relaxed, rules: {line-length: disable}}' apps gitops platform bootstrap/kind
+      - name: kustomize build
+        run: |
+          for env in dev prod; do kubectl kustomize apps/demo-api/overlays/$env > /dev/null; done
