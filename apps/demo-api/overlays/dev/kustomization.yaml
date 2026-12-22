@@ -2,4 +2,4 @@ resources: [../../base]
 images:
   - name: ghcr.io/aphiwichp/demo-api
     newName: ghcr.io/aphiwichp/demo-api
-    newTag: 4adad0676da80ca8280dec17f93e92d7d6260d01
+    newTag: 6082d60bff8d51e589fe9322a5e02c30b72d2743
